@@ -177,6 +177,12 @@ npm run dev
 
 The API runs at http://localhost:5000.
 
+Forgot an account's password? Passwords are stored as hashes and can't be recovered, but you can set a new one:
+
+```
+npm run reset-password -- <newPassword> <email> [more emails...]
+```
+
 ---
 
 ### 3️⃣ Frontend Setup

@@ -5,7 +5,8 @@
 //   2. npm run seed
 //
 // To seed the live database, temporarily point MONGO_URI at it.
-// Safe to run more than once: existing accounts and sample complaints are left untouched.
+// Safe to run more than once: existing demo accounts only get their password set to SEED_PASSWORD,
+// and sample complaints are created only once.
 
 import "dotenv/config";
 import mongoose from "mongoose";
@@ -85,10 +86,13 @@ const SAMPLE_COMPLAINTS = [
   },
 ];
 
+// Existing demo accounts keep their data but get SEED_PASSWORD, so the README credentials always work
 const findOrCreateUser = async (user, passwordHash) => {
   const existing = await User.findOne({ email: user.email });
   if (existing) {
-    console.log(`• ${user.email} already exists, skipped`);
+    existing.passwordHash = passwordHash;
+    await existing.save();
+    console.log(`• ${user.email} already exists, password set to SEED_PASSWORD`);
     return existing;
   }
   const created = await User.create({ ...user, passwordHash });
